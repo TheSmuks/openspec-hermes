@@ -26,7 +26,7 @@ iwr https://raw.githubusercontent.com/TheSmuks/openspec-hermes/main/scripts/inst
 By default the installer also installs `@fission-ai/openspec` if missing. To only install Hermes skills:
 
 ```bash
-WITH_OPENSPEC=0 curl -fsSL https://raw.githubusercontent.com/TheSmuks/openspec-hermes/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/TheSmuks/openspec-hermes/main/scripts/install.sh | WITH_OPENSPEC=0 bash
 ```
 
 ```powershell
@@ -36,7 +36,7 @@ $env:WITH_OPENSPEC="0"; iwr https://raw.githubusercontent.com/TheSmuks/openspec-
 Install and initialize the current project:
 
 ```bash
-BOOTSTRAP_PROJECT="$PWD" curl -fsSL https://raw.githubusercontent.com/TheSmuks/openspec-hermes/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/TheSmuks/openspec-hermes/main/scripts/install.sh | BOOTSTRAP_PROJECT="$PWD" bash
 ```
 
 The installer copies skills into `$HERMES_HOME/skills/openspec/<skill-name>/SKILL.md`. If `HERMES_HOME` is not set, it uses `~/.hermes`.
