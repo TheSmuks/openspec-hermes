@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills" / "openspec"
 REQUIRED = {
-    "openspec", "openspec-cli", "openspec-customize", "openspec-explore", "openspec-propose",
+    "openspec", "openspec-cli", "openspec-customize", "openspec-quick-path", "openspec-expanded-path", "openspec-ship-change", "openspec-explore", "openspec-propose",
     "openspec-new-change", "openspec-continue-change", "openspec-ff-change", "openspec-apply-change",
     "openspec-verify-change", "openspec-sync-specs", "openspec-archive-change",
     "openspec-bulk-archive-change", "openspec-onboard",
@@ -42,6 +42,16 @@ def test_command_map_complete() -> None:
         for label, text in texts.items():
             assert command in text, f"{command} missing from {label}"
             assert skill in text, f"{skill} missing from {label}"
+    for aggregate in ["openspec-quick-path", "openspec-expanded-path", "openspec-ship-change"]:
+        assert aggregate in texts["README"], aggregate
+        assert aggregate in texts["command-map"], aggregate
+        assert aggregate in texts["overview"], aggregate
+
+def test_install_wrappers_exist() -> None:
+    for script in [ROOT / "scripts" / "install.sh", ROOT / "scripts" / "install.ps1"]:
+        text = read(script)
+        assert "raw.githubusercontent.com" in text or "github.com" in text
+        assert "scripts/install.py" in text
 
 def test_installer_to_temp_home() -> None:
     with tempfile.TemporaryDirectory() as tmp:

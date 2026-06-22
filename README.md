@@ -1,49 +1,96 @@
 # OpenSpec for Hermes
 
-Hermes integration for [Fission-AI/OpenSpec](https://github.com/Fission-AI/openspec).
+[![CI](https://github.com/TheSmuks/openspec-hermes/actions/workflows/ci.yml/badge.svg)](https://github.com/TheSmuks/openspec-hermes/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![OpenSpec](https://img.shields.io/badge/OpenSpec-full%20workflow-blue)](https://github.com/Fission-AI/openspec)
+[![Hermes Agent](https://img.shields.io/badge/Hermes-skills-purple)](https://hermes-agent.nousresearch.com/docs)
 
-This repo makes OpenSpec easy to use from Hermes Agent by packaging the full OpenSpec workflow as native Hermes skills. It covers the core workflow, expanded workflow, CLI management, validation, customization, workspaces, context stores, and initiatives.
+Use [Fission-AI/OpenSpec](https://github.com/Fission-AI/openspec) from Hermes Agent without manually running every `/opsx:*` step.
 
-## What is included
+This repo packages the complete OpenSpec workflow as native Hermes skills, including one-shot skills for the recommended default paths.
 
-OpenSpec workflows:
+## Install in one command
 
-- `openspec-explore` for `/opsx:explore`
-- `openspec-propose` for `/opsx:propose`
-- `openspec-new-change` for `/opsx:new`
-- `openspec-continue-change` for `/opsx:continue`
-- `openspec-ff-change` for `/opsx:ff`
-- `openspec-apply-change` for `/opsx:apply`
-- `openspec-verify-change` for `/opsx:verify`
-- `openspec-sync-specs` for `/opsx:sync`
-- `openspec-archive-change` for `/opsx:archive`
-- `openspec-bulk-archive-change` for `/opsx:bulk-archive`
-- `openspec-onboard` for `/opsx:onboard`
-
-Companion skills:
-
-- `openspec` overview and command map
-- `openspec-cli` setup, init, update, browsing, validation, workspaces, context stores, initiatives, completions
-- `openspec-customize` project config, rules, custom schemas, templates
-
-## Requirements
-
-- Hermes Agent installed
-- Node.js 20.19.0 or newer
-- OpenSpec CLI: `npm install -g @fission-ai/openspec@latest`
-- Python 3.9+ only for the installer and tests in this repo
-
-## Install
+Bash, Git Bash, macOS, Linux, WSL:
 
 ```bash
-git clone https://github.com/TheSmuks/openspec-hermes.git
-cd openspec-hermes
-python scripts/install.py --with-openspec
+curl -fsSL https://raw.githubusercontent.com/TheSmuks/openspec-hermes/main/scripts/install.sh | bash
+```
+
+PowerShell:
+
+```powershell
+iwr https://raw.githubusercontent.com/TheSmuks/openspec-hermes/main/scripts/install.ps1 -UseB | iex
+```
+
+By default the installer also installs `@fission-ai/openspec` if missing. To only install Hermes skills:
+
+```bash
+WITH_OPENSPEC=0 curl -fsSL https://raw.githubusercontent.com/TheSmuks/openspec-hermes/main/scripts/install.sh | bash
+```
+
+```powershell
+$env:WITH_OPENSPEC="0"; iwr https://raw.githubusercontent.com/TheSmuks/openspec-hermes/main/scripts/install.ps1 -UseB | iex
+```
+
+Install and initialize the current project:
+
+```bash
+BOOTSTRAP_PROJECT="$PWD" curl -fsSL https://raw.githubusercontent.com/TheSmuks/openspec-hermes/main/scripts/install.sh | bash
 ```
 
 The installer copies skills into `$HERMES_HOME/skills/openspec/<skill-name>/SKILL.md`. If `HERMES_HOME` is not set, it uses `~/.hermes`.
 
-## Bootstrap a project
+## Recommended single-skill workflows
+
+Use these when you want Hermes to drive the whole path:
+
+| Skill | Runs | Best for |
+| --- | --- | --- |
+| `openspec-quick-path` | propose -> apply -> verify -> archive when safe | Normal feature/bug work from an idea |
+| `openspec-expanded-path` | new -> ff -> apply -> verify -> archive when safe | Users who prefer explicit scaffold semantics |
+| `openspec-ship-change` | detect current state -> finish planning -> apply -> verify -> archive when safe | Existing or interrupted changes |
+
+Example:
+
+```bash
+hermes -s openspec-quick-path chat -q "Use OpenSpec to add dark mode"
+```
+
+Inside an interactive Hermes session:
+
+```text
+/skill openspec-quick-path
+Add dark mode with persisted system preference support
+```
+
+## Individual workflow skills
+
+Use these when you want manual review between stages:
+
+| OpenSpec command | Hermes skill |
+| --- | --- |
+| `/opsx:explore` | `openspec-explore` |
+| `/opsx:propose` | `openspec-propose` |
+| `/opsx:new` | `openspec-new-change` |
+| `/opsx:continue` | `openspec-continue-change` |
+| `/opsx:ff` | `openspec-ff-change` |
+| `/opsx:apply` | `openspec-apply-change` |
+| `/opsx:verify` | `openspec-verify-change` |
+| `/opsx:sync` | `openspec-sync-specs` |
+| `/opsx:archive` | `openspec-archive-change` |
+| `/opsx:bulk-archive` | `openspec-bulk-archive-change` |
+| `/opsx:onboard` | `openspec-onboard` |
+
+Companion skills:
+
+| Skill | Covers |
+| --- | --- |
+| `openspec` | Overview and command map |
+| `openspec-cli` | Setup, init, update, browsing, validation, workspaces, context stores, initiatives, completions |
+| `openspec-customize` | Project config, rules, custom schemas, templates |
+
+## Bootstrap a project manually
 
 From any project root:
 
@@ -53,41 +100,12 @@ openspec init --tools none
 
 `--tools none` is recommended for Hermes-only use because this repo supplies Hermes skills directly. If you also use Claude, Cursor, Codex, or other assistants, use OpenSpec's normal tool generation separately.
 
-## Use from Hermes
-
-```bash
-hermes -s openspec-propose chat -q "Use OpenSpec to propose add-dark-mode"
-hermes -s openspec-apply-change chat -q "Apply the add-dark-mode OpenSpec change"
-hermes -s openspec-verify-change chat -q "Verify add-dark-mode"
-```
-
-Inside an interactive Hermes session, use `/skill <name>` to load one of the skills, then tell Hermes what to do.
-
-## Recommended full workflow
-
-Quick path:
-
-```text
-openspec-propose -> review artifacts -> openspec-apply-change -> openspec-verify-change -> openspec-archive-change
-```
-
-Expanded path:
-
-```text
-openspec-new-change -> openspec-continue-change repeated, or openspec-ff-change -> openspec-apply-change -> openspec-verify-change -> openspec-archive-change
-```
-
-Parallel changes:
-
-```text
-Use explicit change names, verify each change, then use openspec-bulk-archive-change.
-```
-
 ## Why this is not just basic functionality
 
 The integration includes every current OpenSpec surface documented in the upstream repo:
 
 - All 11 workflow actions
+- Single-skill automation for the recommended default paths
 - JSON-first CLI inspection and validation flows
 - Official artifact dependency graph via `openspec status` and `openspec instructions`
 - Sync/archive behavior and bulk archive conflict handling
@@ -95,6 +113,7 @@ The integration includes every current OpenSpec surface documented in the upstre
 - Custom schemas, templates, schema validation, and schema precedence
 - Workspaces, context stores, initiatives, and workspace-local update guidance
 - Shell completion and feedback commands
+- One-command curl/bash and PowerShell installers
 
 ## Keep in sync with upstream OpenSpec
 

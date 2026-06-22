@@ -38,6 +38,17 @@ This repository covers all current OpenSpec features, not just the quick path:
 - Keep changes focused. If user scope diverges, update the existing change only when intent is the same; otherwise create a new change.
 
 
+
+## Recommended single-skill paths
+
+Use these when the user wants Hermes to handle the whole recommended path automatically:
+
+| Skill | Runs |
+| --- | --- |
+| `openspec-quick-path` | propose -> apply -> verify -> archive when safe |
+| `openspec-expanded-path` | new -> ff -> apply -> verify -> archive when safe |
+| `openspec-ship-change` | detect state -> finish planning -> apply -> verify -> archive when safe |
+
 ## Quick use from Hermes
 
 1. In a project root: `openspec init --tools none`
