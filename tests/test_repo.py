@@ -31,6 +31,8 @@ def test_required_skills() -> None:
         assert text.startswith("---" + chr(10)), name
         assert f"name: {name}" in text, name
         assert "openspec --version" in text, name
+        assert "platforms: [windows, macos, linux]" in text, name
+        assert "category: software-development" in text, name
 
 def test_command_map_complete() -> None:
     texts = {
@@ -60,6 +62,11 @@ def test_installer_to_temp_home() -> None:
         assert "Installed" in result.stdout
         for name in REQUIRED:
             assert (tmp_path / "skills" / "openspec" / name / "SKILL.md").exists(), name
+
+def test_compliance_doc_exists() -> None:
+    text = read(ROOT / "docs" / "hermes-compliance.md")
+    assert "hermes skills tap add TheSmuks/openspec-hermes" in text
+    assert "Compliance checklist" in text
 
 def test_no_placeholder_language() -> None:
     forbidden = ["TODO", "TBD", "not implemented", "basic functionality only"]

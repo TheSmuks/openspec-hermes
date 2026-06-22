@@ -4,8 +4,10 @@ description: "Use when working with OpenSpec in Hermes: overview, setup, command
 version: 1.0.0
 author: TheSmuks + Hermes Agent
 license: MIT
+platforms: [windows, macos, linux]
 metadata:
   hermes:
+    category: software-development
     tags: [openspec, sdd, spec-driven-development, hermes]
     homepage: https://github.com/Fission-AI/openspec
 ---

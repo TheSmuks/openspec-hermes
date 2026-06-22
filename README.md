@@ -115,6 +115,29 @@ The integration includes every current OpenSpec surface documented in the upstre
 - Shell completion and feedback commands
 - One-command curl/bash and PowerShell installers
 
+## Hermes skill publishing
+
+This repo is a Hermes-compatible skill tap. Users can add it with:
+
+```bash
+hermes skills tap add TheSmuks/openspec-hermes
+```
+
+Then inspect or install individual skills, for example:
+
+```bash
+hermes skills inspect skills-sh/TheSmuks/openspec-hermes/openspec/openspec-quick-path
+hermes skills install skills-sh/TheSmuks/openspec-hermes/openspec/openspec-quick-path --yes
+```
+
+Direct URL install also works:
+
+```bash
+hermes skills install https://raw.githubusercontent.com/TheSmuks/openspec-hermes/main/skills/openspec/openspec-quick-path/SKILL.md --yes
+```
+
+See [docs/hermes-compliance.md](docs/hermes-compliance.md) for the full compliance checklist and publishing notes.
+
 ## Keep in sync with upstream OpenSpec
 
 ```bash
